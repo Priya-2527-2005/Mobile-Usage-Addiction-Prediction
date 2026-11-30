@@ -1,0 +1,4 @@
+Method,CV Accuracy,Test Accuracy,Best Parameters,Tuning Time
+GridSearchCV,0.9593639157446567,0.9899497487437185,"{'model__max_depth': None, 'model__min_samples_leaf': 1, 'model__min_samples_split': 2, 'model__n_estimators': 100}",26.46560049057007
+RandomizedSearchCV,0.9593639157446567,0.9899497487437185,"{'model__n_estimators': 100, 'model__min_samples_split': 2, 'model__min_samples_leaf': 1, 'model__max_depth': 20}",20.715333223342896
+Optuna,0.9658579930871621,0.9857621440536013,"{'n_estimators': 177, 'max_depth': None, 'min_samples_split': 4, 'min_samples_leaf': 2, 'max_features': 1.0}",

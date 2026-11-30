@@ -1,0 +1,13 @@
+
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.dvc/
+.dvc/cache/
+mlruns/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+*.log
+.ipynb_checkpoints/

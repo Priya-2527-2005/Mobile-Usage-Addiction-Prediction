@@ -1,0 +1,85 @@
+schema: '2.0'
+stages:
+  feature_selection:
+    cmd: python -m src.feature_selection
+    deps:
+    - path: data/phone_addiction_dataset.csv
+      hash: md5
+      md5: 5093956ff225df7d507ab0af0215ec78
+      size: 595229
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 91bc97ce69af56aef68f57d41a8e1f51
+      size: 1729
+    - path: src/feature_selection.py
+      hash: md5
+      md5: 0139b634c7e875305cb876326206857a
+      size: 6680
+    - path: src/preprocessing.py
+      hash: md5
+      md5: a7f9beb91fc492f0cdbf2da66abfb1c4
+      size: 1308
+    outs:
+    - path: reports/feature_selection
+      hash: md5
+      md5: 3fea7da8f4ea795f264bf3d43a0338d7.dir
+      size: 463105
+      nfiles: 5
+  regression:
+    cmd: python -m src.regression
+    deps:
+    - path: data/phone_addiction_dataset.csv
+      hash: md5
+      md5: 5093956ff225df7d507ab0af0215ec78
+      size: 595229
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 91bc97ce69af56aef68f57d41a8e1f51
+      size: 1729
+    - path: src/preprocessing.py
+      hash: md5
+      md5: a7f9beb91fc492f0cdbf2da66abfb1c4
+      size: 1308
+    - path: src/regression.py
+      hash: md5
+      md5: ae27bb59f2c7e3abe863f9b2f74c9965
+      size: 6725
+    outs:
+    - path: reports/model_comparison/regression_results.csv
+      hash: md5
+      md5: fb9c25ca5d5cfd30bc32b80ec923d3dc
+      size: 846
+    - path: saved_models/regression
+      hash: md5
+      md5: a4f3a251154d4da454ece23c4067baee.dir
+      size: 17269998
+      nfiles: 4
+  classification:
+    cmd: python -m src.classification
+    deps:
+    - path: data/phone_addiction_dataset.csv
+      hash: md5
+      md5: 5093956ff225df7d507ab0af0215ec78
+      size: 595229
+    - path: src/classification.py
+      hash: md5
+      md5: 2573e1dea119db91c770a7eadcbad4e8
+      size: 10080
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 91bc97ce69af56aef68f57d41a8e1f51
+      size: 1729
+    - path: src/preprocessing.py
+      hash: md5
+      md5: a7f9beb91fc492f0cdbf2da66abfb1c4
+      size: 1308
+    outs:
+    - path: reports/model_comparison/classification_results.csv
+      hash: md5
+      md5: 1d34818e4847f85dddcfba26e67f6440
+      size: 913
+    - path: saved_models/classification
+      hash: md5
+      md5: b4a986b39cd06ef4566f60dbb43b647c.dir
+      size: 4704881
+      nfiles: 5

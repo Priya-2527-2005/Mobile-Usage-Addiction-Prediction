@@ -1,0 +1,4 @@
+Method,CV R2,Test RMSE,Test R2,Best Parameters,Tuning Time
+GridSearchCV,0.9447946416387826,0.27276290020480043,0.9720613100863615,"{'model__max_depth': 20, 'model__min_samples_leaf': 1, 'model__min_samples_split': 2, 'model__n_estimators': 200}",167.6778748035431
+RandomizedSearchCV,0.9447725106743948,0.2730522062322665,0.9720020123012606,"{'model__n_estimators': 200, 'model__min_samples_split': 2, 'model__min_samples_leaf': 1, 'model__max_depth': None}",64.67582678794861
+Optuna,0.9418170599026953,0.2916427591618138,0.9680597850002092,"{'n_estimators': 102, 'max_depth': None, 'min_samples_split': 4, 'min_samples_leaf': 2, 'max_features': 1.0}",

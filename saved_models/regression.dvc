@@ -1,0 +1,6 @@
+outs:
+- md5: a4f3a251154d4da454ece23c4067baee.dir
+  size: 17269998
+  nfiles: 4
+  hash: md5
+  path: regression

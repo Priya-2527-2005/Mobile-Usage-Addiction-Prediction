@@ -1,344 +1,249 @@
 
 import streamlit as st
-import pandas as pd
-import numpy as np
-import joblib
-from pathlib import Path
+from src.prediction import predict_addiction
 
-# --------------------------------------------------
+
+# ------------------------------------------
 # 1. PAGE CONFIGURATION
-# --------------------------------------------------
+# ------------------------------------------
 
 st.set_page_config(
-    page_title="Mobile Usage Addiction Prediction",
+    page_title="Mobile Addiction Prediction",
     page_icon="📱",
     layout="wide"
 )
 
+
+# ------------------------------------------
+# 2. APPLICATION TITLE
+# ------------------------------------------
+
 st.title("📱 Mobile Usage Addiction Prediction")
 
 st.write(
-    "Enter the details below to predict the mobile usage "
-    "addiction score."
+    "Predict your mobile usage addiction level "
+    "based on your daily habits and lifestyle."
 )
 
-st.info(
-    "This application uses the trained Random Forest Regression "
-    "model developed in Sprint 3."
-)
-
-# --------------------------------------------------
-# 2. LOAD SAVED MODEL FILES
-# --------------------------------------------------
-
-BASE_DIR = Path(__file__).resolve().parent
-MODEL_DIR = BASE_DIR / "models"
+st.divider()
 
 
-@st.cache_resource
-def load_artifacts():
+# ------------------------------------------
+# 3. USER INPUT FORM
+# ------------------------------------------
 
-    model_path = MODEL_DIR / "final_random_forest_model.pkl"
-    selector_path = MODEL_DIR / "rfe_selector.pkl"
-    preprocessor_path = MODEL_DIR / "preprocessing_transformer.pkl"
+with st.form("addiction_form"):
 
-    model = joblib.load(model_path)
-    selector = joblib.load(selector_path)
-    preprocessor = joblib.load(preprocessor_path)
-
-    return model, selector, preprocessor
-
-
-try:
-    model, selector, preprocessor = load_artifacts()
-    st.success("Model files loaded successfully!")
-
-except Exception as e:
-    st.error(f"Error loading model files: {e}")
-    st.stop()
-
-# --------------------------------------------------
-# 3. USER INPUT SECTION
-# --------------------------------------------------
-
-st.header("Enter User Details")
-
-with st.form("prediction_form"):
+    st.header("Personal Information")
 
     col1, col2 = st.columns(2)
 
     with col1:
-
-        st.subheader("Personal Information")
-
         age = st.number_input(
-            "Age", min_value=1, max_value=120, value=25
+            "Age", 10, 100, 22
         )
 
         gender = st.selectbox(
-            "Gender", ["Female", "Male", "Other"]
+            "Gender",
+            ["Female", "Male", "Other"]
         )
 
-        intellectual_performance = st.number_input(
-            "Intellectual Performance",
-            min_value=0.0,
-            value=70.0
+        location = st.selectbox(
+            "Location",
+            ["Urban", "Rural", "Suburban"]
         )
 
-        social_interactions = st.number_input(
-            "Social Interactions", min_value=0, value=5
-        )
-
-        family_communication = st.number_input(
-            "Family Communication",
-            min_value=1, max_value=10, value=5
+        phone_usage_purpose = st.selectbox(
+            "Phone Usage Purpose",
+            [
+                "Entertainment",
+                "Education",
+                "Communication",
+                "Work",
+                "Other"
+            ]
         )
 
     with col2:
-
-        st.subheader("Lifestyle Information")
+        daily_usage_hours = st.number_input(
+            "Daily Usage Hours",
+            0.0, 24.0, 8.0
+        )
 
         sleep_hours = st.number_input(
             "Sleep Hours",
-            min_value=0.0, max_value=24.0, value=7.0
-        )
-
-        exercise_hours = st.number_input(
-            "Exercise Hours",
-            min_value=0.0, max_value=24.0, value=1.0
-        )
-
-        anxiety_level = st.number_input(
-            "Anxiety Level", min_value=1, max_value=10, value=5
-        )
-
-        depression_level = st.number_input(
-            "Depression Level", min_value=1, max_value=10, value=5
-        )
-
-        self_esteem = st.number_input(
-            "Self Esteem", min_value=1, max_value=10, value=5
-        )
-
-    st.divider()
-
-    st.subheader("Mobile Usage Information")
-
-    col3, col4 = st.columns(2)
-
-    with col3:
-
-        daily_usage_hours = st.number_input(
-            "Daily Usage Hours",
-            min_value=0.0, max_value=24.0, value=6.0
+            0.0, 24.0, 6.0
         )
 
         weekend_usage_hours = st.number_input(
             "Weekend Usage Hours",
-            min_value=0.0, max_value=24.0, value=7.0
+            0.0, 24.0, 9.0
         )
 
         screen_time_before_bed = st.number_input(
             "Screen Time Before Bed",
-            min_value=0.0, max_value=24.0, value=1.0
+            0.0, 24.0, 2.0
         )
 
-        phone_checks_per_day = st.number_input(
-            "Phone Checks Per Day", min_value=0, value=50
+    st.divider()
+
+    st.header("Lifestyle and Behaviour")
+
+    col3, col4 = st.columns(2)
+
+    with col3:
+        interllectual_performance = st.number_input(
+            "Intellectual Performance",
+            0, 100, 65
+        )
+
+        social_interactions = st.number_input(
+            "Social Interactions",
+            0, 100, 3
+        )
+
+        exercise_hours = st.number_input(
+            "Exercise Hours",
+            0.0, 24.0, 1.0
+        )
+
+        family_communication = st.number_input(
+            "Family Communication",
+            0, 10, 4
         )
 
     with col4:
+        anxiety_level = st.slider(
+            "Anxiety Level", 0, 10, 7
+        )
+
+        depression_level = st.slider(
+            "Depression Level", 0, 10, 5
+        )
+
+        self_esteem = st.slider(
+            "Self Esteem", 0, 10, 4
+        )
+
+    st.divider()
+
+    st.header("Mobile Usage Details")
+
+    col5, col6 = st.columns(2)
+
+    with col5:
+        phone_checks_per_day = st.number_input(
+            "Phone Checks Per Day",
+            0, 1000, 90
+        )
 
         apps_used_daily = st.number_input(
-            "Apps Used Daily", min_value=0, value=10
+            "Apps Used Daily",
+            0, 500, 25
         )
 
         time_on_social_media = st.number_input(
             "Time on Social Media",
-            min_value=0.0, max_value=24.0, value=2.0
+            0.0, 24.0, 3.0
         )
 
+    with col6:
         time_on_gaming = st.number_input(
             "Time on Gaming",
-            min_value=0.0, max_value=24.0, value=1.0
+            0.0, 24.0, 2.0
         )
 
         time_on_education = st.number_input(
             "Time on Education",
-            min_value=0.0, max_value=24.0, value=1.0
+            0.0, 24.0, 1.0
         )
 
-    phone_usage_purpose = st.selectbox(
-        "Main Phone Usage Purpose",
-        [
-            "Browsing",
-            "Education",
-            "Gaming",
-            "Other",
-            "Social Media"
-        ]
-    )
-
-    submit = st.form_submit_button(
-        "Predict Addiction Level",
+    submitted = st.form_submit_button(
+        "Predict Addiction",
         use_container_width=True
     )
 
-# --------------------------------------------------
-# 4. FEATURE ENGINEERING
-# --------------------------------------------------
 
-if submit:
+# ------------------------------------------
+# 4. PREDICTION
+# ------------------------------------------
+
+if submitted:
+
+    input_data = {
+        "age": age,
+        "gender": gender,
+        "location": location,
+        "phone_usage_purpose": phone_usage_purpose,
+        "daily_usage_hours": daily_usage_hours,
+        "sleep_hours": sleep_hours,
+        "weekend_usage_hours": weekend_usage_hours,
+        "screen_time_before_bed": screen_time_before_bed,
+        "interllectual_performance": interllectual_performance,
+        "social_interactions": social_interactions,
+        "exercise_hours": exercise_hours,
+        "family_communication": family_communication,
+        "anxiety_level": anxiety_level,
+        "depression_level": depression_level,
+        "self_esteem": self_esteem,
+        "phone_checks_per_day": phone_checks_per_day,
+        "apps_used_daily": apps_used_daily,
+        "time_on_social_media": time_on_social_media,
+        "time_on_gaming": time_on_gaming,
+        "time_on_education": time_on_education
+    }
 
     try:
 
-        input_data = {
+        with st.spinner("Predicting addiction level..."):
 
-            "age": age,
-            "gender": gender,
-            "daily_usage_hours": daily_usage_hours,
-            "sleep_hours": sleep_hours,
-            "interllectual_performance": intellectual_performance,
-            "social_interactions": social_interactions,
-            "exercise_hours": exercise_hours,
-            "anxiety_level": anxiety_level,
-            "depression_level": depression_level,
-            "self_esteem": self_esteem,
-            "screen_time_before_bed": screen_time_before_bed,
-            "phone_checks_per_day": phone_checks_per_day,
-            "apps_used_daily": apps_used_daily,
-            "time_on_social_media": time_on_social_media,
-            "time_on_gaming": time_on_gaming,
-            "time_on_education": time_on_education,
-            "phone_usage_purpose": phone_usage_purpose,
-            "family_communication": family_communication,
-            "weekend_usage_hours": weekend_usage_hours
-        }
-
-        input_df = pd.DataFrame([input_data])
-
-        # Ratio features
-        safe_usage = (
-            daily_usage_hours if daily_usage_hours != 0 else np.nan
-        )
-
-        input_df["social_media_ratio"] = (
-            time_on_social_media / safe_usage
-        )
-
-        input_df["gaming_ratio"] = (
-            time_on_gaming / safe_usage
-        )
-
-        input_df["education_ratio"] = (
-            time_on_education / safe_usage
-        )
-
-        ratio_columns = [
-            "social_media_ratio",
-            "gaming_ratio",
-            "education_ratio"
-        ]
-
-        input_df[ratio_columns] = (
-            input_df[ratio_columns]
-            .replace([np.inf, -np.inf], np.nan)
-            .fillna(0)
-        )
-
-        # Total entertainment hours
-        input_df["total_entertainment_hours"] = (
-            time_on_social_media + time_on_gaming
-        )
-
-        # Total mobile activity
-        input_df["total_mobile_activity"] = (
-            time_on_social_media
-            + time_on_gaming
-            + time_on_education
-        )
-
-        # Average usage hours
-        input_df["average_usage_hours"] = (
-            daily_usage_hours + weekend_usage_hours
-        ) / 2
-
-        # Indicator features
-        input_df["high_screen_time"] = (
-            1 if daily_usage_hours >= 6 else 0
-        )
-
-        input_df["low_sleep"] = (
-            1 if sleep_hours < 7 else 0
-        )
-
-        input_df["high_bedtime_usage"] = (
-            1 if screen_time_before_bed >= 2 else 0
-        )
-
-        # Match Sprint 3 preprocessing columns
-        expected_columns = list(preprocessor.feature_names_in_)
-
-        missing_columns = [
-            col for col in expected_columns
-            if col not in input_df.columns
-        ]
-
-        if missing_columns:
-            raise ValueError(
-                f"Missing input features: {missing_columns}"
-            )
-
-        input_df = input_df.reindex(columns=expected_columns)
-
-        # --------------------------------------------------
-        # 5. PREPROCESSING
-        # --------------------------------------------------
-
-        processed_data = preprocessor.transform(input_df)
-
-        # --------------------------------------------------
-        # 6. FEATURE SELECTION
-        # --------------------------------------------------
-
-        selected_data = selector.transform(processed_data)
-
-        # --------------------------------------------------
-        # 7. PREDICTION
-        # --------------------------------------------------
-
-        prediction = float(model.predict(selected_data)[0])
-
-        # --------------------------------------------------
-        # 8. DISPLAY RESULTS
-        # --------------------------------------------------
+            result = predict_addiction(input_data)
 
         st.divider()
-        st.header("Prediction Result")
 
-        st.metric(
-            label="Predicted Addiction Score",
-            value=f"{prediction:.2f} / 10"
-        )
+        st.header("Prediction Results")
 
-        if prediction <= 3:
-            st.success("Addiction Level: LOW")
+        result_col1, result_col2 = st.columns(2)
 
-        elif prediction <= 7:
-            st.warning("Addiction Level: MEDIUM")
+        with result_col1:
+            st.metric(
+                "Addiction Score",
+                result["Addiction Score"]
+            )
+
+        with result_col2:
+            st.metric(
+                "Addiction Category",
+                result["Addiction Category"]
+            )
+
+        category = result["Addiction Category"]
+
+        if category == "High":
+
+            st.error(
+                "High addiction category predicted. "
+                "Consider reviewing your mobile usage habits."
+            )
+
+        elif category == "Medium":
+
+            st.warning(
+                "Medium addiction category predicted. "
+                "Monitor your mobile usage habits."
+            )
 
         else:
-            st.error("Addiction Level: HIGH")
+
+            st.success(
+                "Low addiction category predicted."
+            )
 
         st.caption(
-            "LOW / MEDIUM / HIGH labels use Sprint 2 thresholds "
-            "(<=3, <=7, >7). The model predicts a continuous score."
-        )
-
-        st.info(
             "This prediction is for educational purposes "
             "and is not a medical diagnosis."
         )
 
     except Exception as e:
+
         st.error(f"Prediction Error: {e}")
