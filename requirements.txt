@@ -80,3 +80,4 @@ websockets==17.4
 wrapt==2.5.2
 streamlit
 matplotlib
+seaborn
