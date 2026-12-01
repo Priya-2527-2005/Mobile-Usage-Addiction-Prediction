@@ -1,0 +1,32 @@
+
+stages:
+  feature_selection:
+    cmd: python -m src.feature_selection
+    deps:
+      - data/phone_addiction_dataset.csv
+      - src/feature_engineering.py
+      - src/feature_selection.py
+      - src/preprocessing.py
+    outs:
+      - reports/feature_selection
+
+  regression:
+    cmd: python -m src.regression
+    deps:
+      - data/phone_addiction_dataset.csv
+      - src/feature_engineering.py
+      - src/preprocessing.py
+      - src/regression.py
+    outs:
+      - reports/model_comparison/regression_results.csv
+
+  classification:
+    cmd: python -m src.classification
+    deps:
+      - data/phone_addiction_dataset.csv
+      - src/classification.py
+      - src/feature_engineering.py
+      - src/preprocessing.py
+    outs:
+      - reports/model_comparison/classification_results.csv
+      - saved_models/classification

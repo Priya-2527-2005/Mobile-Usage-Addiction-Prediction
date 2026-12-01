@@ -1,0 +1,47 @@
+
+name: Mobile Usage Addiction Prediction - CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  ml-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install "dvc"
+
+      - name: Verify Dataset
+        run: |
+          test -f data/phone_addiction_dataset.csv
+          test -f data/cleaned_phone_addiction_dataset.csv
+
+      - name: Run DVC Pipeline
+        run: |
+          dvc repro
+
+      - name: Generate Data Drift Report
+        run: |
+          python -m src.data_drift
+
+      - name: Build Docker Image
+        run: |
+          docker build -t mobile-addiction-prediction .

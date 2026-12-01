@@ -13,8 +13,8 @@ stages:
       size: 1729
     - path: src/feature_selection.py
       hash: md5
-      md5: 0139b634c7e875305cb876326206857a
-      size: 6680
+      md5: 29cba788ab8aca41c2dc25d48bfd00bb
+      size: 6259
     - path: src/preprocessing.py
       hash: md5
       md5: a7f9beb91fc492f0cdbf2da66abfb1c4
@@ -49,11 +49,6 @@ stages:
       hash: md5
       md5: fb9c25ca5d5cfd30bc32b80ec923d3dc
       size: 846
-    - path: saved_models/regression
-      hash: md5
-      md5: a4f3a251154d4da454ece23c4067baee.dir
-      size: 17269998
-      nfiles: 4
   classification:
     cmd: python -m src.classification
     deps:
