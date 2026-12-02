@@ -81,3 +81,4 @@ wrapt==2.5.2
 streamlit
 matplotlib
 seaborn
+mlflow
